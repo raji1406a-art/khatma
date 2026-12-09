@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>مُتابع ختم القرآن الكريم</title>
+<meta name="claude:search" content="تطبيق لمتابعة خطة حفظ وختم القرآن الكريم يوماً بيوم. تختار جهة البداية (من الناس أو من البقرة) ومقدار الحفظ (صفحة أو نصف صفحة أو عدد آيات) فيولّد جدولاً بالسور والآيات لكل يوم مع المراجعة وخارطة الإنجاز. يعمل على الجوال والآيباد والحاسوب. خطة حفظ، ورد يومي، tracker.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f4ee;--card:#fff;--ink:#1d2b24;--mut:#6b776f;--pri:#1f6b4f;--pri2:#e3f1ea;--line:#e3e0d6;--ok:#1f8f5f;--mid:#c98a14;--bad:#c4503f;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121816;--card:#1b2420;--ink:#e8efe9;--mut:#9aa89f;--pri:#4fbf93;--pri2:#203a2f;--line:#2b3832}}
+:root[data-theme="dark"]{--bg:#121816;--card:#1b2420;--ink:#e8efe9;--mut:#9aa89f;--pri:#4fbf93;--pri2:#203a2f;--line:#2b3832}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 Tajawal,"Segoe UI","Noto Naskh Arabic",Tahoma,sans-serif;padding-bottom:84px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--pri);z-index:10}
+header{background:var(--pri);color:#fff;padding:14px 16px;position:sticky;top:env(safe-area-inset-top,0px);z-index:9}
+header h1{margin:0;font-size:19px}header small{opacity:.9}
+main{max-width:860px;margin:0 auto;padding:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.sp{justify-content:space-between}
+.mut{color:var(--mut);font-size:14px}.big{font-size:21px;font-weight:700;line-height:1.6}
+.bar{height:10px;background:var(--pri2);border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;background:var(--pri)}
+button,select,input{font:inherit;color:var(--ink)}
+.b{border:1px solid var(--line);background:var(--card);border-radius:12px;padding:9px 14px;cursor:pointer;min-height:44px}
+.b.on{background:var(--pri);color:#fff;border-color:var(--pri)}.b.ok.on{background:var(--ok)}.b.mid.on{background:var(--mid)}.b.bad.on{background:var(--bad)}
+.pri{background:var(--pri);color:#fff;border-color:var(--pri)}
+nav{position:fixed;bottom:0;inset-inline:0;background:var(--card);border-top:1px solid var(--line);display:flex;padding-bottom:env(safe-area-inset-bottom,0px);z-index:9}
+nav button{flex:1;border:0;background:none;padding:10px 4px;font-size:14px;color:var(--mut);cursor:pointer}nav button.on{color:var(--pri);font-weight:700}
+label{display:block;margin:10px 0 4px;font-weight:500}
+select,input[type=date],input[type=number]{width:100%;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
+.tw{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:right}tr.t{cursor:pointer}tr.cur td{background:var(--pri2)}
+.chip{padding:6px 12px;border-radius:99px;border:1px solid var(--line);background:var(--card);cursor:pointer;white-space:nowrap}.chip.on{background:var(--pri);color:#fff;border-color:var(--pri)}
+.chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:8px;margin-bottom:8px}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--line)}.dot.ok{background:var(--ok)}.dot.mid{background:var(--mid)}.dot.bad{background:var(--bad)}
+.tag{display:inline-block;background:var(--pri2);color:var(--pri);border-radius:8px;padding:1px 8px;font-size:13px}
+</style>
+</head>
+<body>
+<header><h1>مُتابع ختم القرآن الكريم</h1><small id="sub"></small></header>
+<main id="m"></main>
+<nav><button data-t="today">اليوم</button><button data-t="plan">الخطة</button><button data-t="map">الخارطة</button><button data-t="set">الإعدادات</button></nav>
+<script>
+const D={"n":["الفاتحة","البقرة","آل عمران","النساء","المائدة","الأنعام","الأعراف","الأنفال","التوبة","يونس","هود","يوسف","الرعد","إبراهيم","الحجر","النحل","الإسراء","الكهف","مريم","طه","الأنبياء","الحج","المؤمنون","النور","الفرقان","الشعراء","النمل","القصص","العنكبوت","الروم","لقمان","السجدة","الأحزاب","سبأ","فاطر","يس","الصافات","ص","الزمر","غافر","فصلت","الشورى","الزخرف","الدخان","الجاثية","الأحقاف","محمد","الفتح","الحجرات","ق","الذاريات","الطور","النجم","القمر","الرحمن","الواقعة","الحديد","المجادلة","الحشر","الممتحنة","الصف","الجمعة","المنافقون","التغابن","الطلاق","التحريم","الملك","القلم","الحاقة","المعارج","نوح","الجن","المزمل","المدثر","القيامة","الإنسان","المرسلات","النبأ","النازعات","عبس","التكوير","الانفطار","المطففين","الانشقاق","البروج","الطارق","الأعلى","الغاشية","الفجر","البلد","الشمس","الليل","الضحى","الشرح","التين","العلق","القدر","البينة","الزلزلة","العاديات","القارعة","التكاثر","العصر","الهمزة","الفيل","قريش","الماعون","الكوثر","الكافرون","النصر","المسد","الإخلاص","الفلق","الناس"],"c":[7,286,200,176,120,165,206,75,129,109,123,111,43,52,99,128,111,110,98,135,112,78,118,64,77,227,93,88,69,60,34,30,73,54,45,83,182,88,75,85,54,53,89,59,37,35,38,29,18,45,60,49,62,55,78,96,29,22,24,13,14,11,11,18,12,12,30,52,52,44,28,28,20,56,40,31,50,40,46,42,29,19,36,25,22,17,19,26,30,20,15,21,11,8,8,19,5,8,8,11,11,8,3,9,5,4,7,3,6,3,5,4,5,6],"p":[1,8,14,20,26,32,38,44,50,56,62,68,74,80,86,92,98,104,110,116,122,128,134,140,146,151,157,163,169,175,181,187,193,199,205,211,217,223,229,235,241,247,253,259,265,271,277,283,289,294,302,309,317,324,332,339,346,354,361,369,376,383,391,398,406,413,420,428,435,443,450,457,465,472,480,487,494,500,506,512,518,524,530,536,541,547,553,559,565,571,577,582,588,594,600,606,612,618,624,629,635,641,647,653,659,665,676,681,687,692,698,703,709,714,720,725,730,736,741,747,752,758,763,769,774,780,785,790,798,805,812,819,826,834,841,848,855,862,869,877,884,891,898,905,912,920,927,934,941,948,955,963,971,979,987,995,1003,1011,1019,1027,1035,1043,1051,1058,1066,1074,1082,1090,1098,1106,1114,1122,1130,1138,1146,1154,1161,1169,1176,1184,1191,1199,1206,1214,1221,1229,1236,1243,1249,1255,1261,1267,1273,1279,1286,1292,1298,1304,1310,1316,1322,1329,1335,1341,1347,1353,1359,1365,1373,1381,1389,1397,1404,1412,1420,1428,1436,1443,1451,1459,1467,1483,1491,1499,1507,1515,1524,1532,1540,1548,1556,1565,1573,1581,1589,1605,1613,1621,1629,1637,1645,1653,1661,1669,1677,1685,1693,1701,1708,1715,1721,1727,1733,1739,1745,1759,1766,1774,1781,1789,1796,1803,1820,1836,1853,1869,1886,1911,1920,1928,1937,1945,1954,1962,1971,1979,1988,1996,2005,2013,2022,2030,2040,2049,2058,2067,2077,2086,2095,2104,2114,2123,2132,2151,2160,2169,2178,2187,2196,2206,2215,2224,2233,2242,2251,2264,2276,2288,2300,2313,2325,2337,2363,2376,2390,2403,2417,2430,2444,2457,2471,2484,2496,2507,2518,2529,2540,2552,2563,2574,2585,2596,2604,2612,2620,2628,2635,2643,2651,2659,2667,2674,2689,2704,2719,2733,2748,2763,2778,2792,2799,2805,2812,2818,2824,2831,2837,2844,2850,2866,2876,2885,2895,2905,2914,2924,2933,2956,2979,3002,3024,3047,3070,3092,3115,3138,3160,3171,3181,3191,3202,3212,3222,3233,3243,3261,3268,3275,3283,3290,3297,3305,3312,3319,3327,3334,3349,3357,3364,3372,3380,3387,3395,3403,3419,3428,3436,3445,3453,3462,3470,3479,3487,3496,3504,3514,3524,3534,3542,3549,3556,3564,3571,3578,3586,3593,3600,3607,3615,3623,3631,3638,3646,3654,3668,3674,3681,3687,3694,3700,3720,3734,3748,3762,3776,3789,3815,3841,3867,3893,3919,3945,3971,3986,4001,4015,4030,4045,4067,4074,4082,4089,4097,4104,4112,4119,4127,4143,4151,4160,4168,4177,4185,4194,4202,4211,4219,4228,4237,4246,4255,4264,4273,4281,4289,4296,4304,4311,4319,4339,4352,4365,4377,4390,4403,4415,4435,4455,4474,4484,4493,4502,4518,4525,4532,4539,4546,4556,4565,4575,4584,4590,4596,4602,4608,4619,4625,4631,4646,4661,4691,4706,4721,4753,4769,4785,4806,4827,4861,4875,4889,4922,4941,4961,5004,5028,5052,5082,5088,5094,5100,5105,5111,5116,5122,5133,5139,5145,5151,5156,5160,5171,5178,5184,5195,5200,5209,5218,5224,5230,5236,5242,5252,5262,5290,5307,5342,5359,5391,5406,5434,5448,5462,5476,5486,5515,5534,5572,5603,5613,5648,5673,5693,5736,5759,5801,5830,5861,5873,5910,5932,5959,5981,6009,6034,6070,6099,6126,6135,6153,6177,6194,6208,6222]};
+const N=D.n,C=D.c,P=D.p,TOT=6236,DN=["الأحد","الإثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"];
+const cum=[0];C.forEach(c=>cum.push(cum[cum.length-1]+c));
+const loc=g=>{let i=0;while(cum[i+1]<g)i++;return[i,g-cum[i]]};
+const fr=r=>{const[a,x]=loc(r[0]),[b,y]=loc(r[1]);return a==b?N[a]+" ("+x+(y>x?"–"+y:"")+")":N[a]+" ("+x+") إلى "+N[b]+" ("+y+")"};
+const txt=u=>u.map(fr).join(" ثم ");
+const sz=u=>u.reduce((s,r)=>s+r[1]-r[0]+1,0);
+const todayStr=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
+let S={dir:"nas",start:todayStr(),prev:"",mode:"page",n:10},PR={},tab="today",sel=null,mon=1;
+try{const a=localStorage.getItem("ks_s");if(a)S=Object.assign(S,JSON.parse(a));const b=localStorage.getItem("ks_p");if(b)PR=JSON.parse(b)}catch(e){}
+const save=()=>{try{localStorage.setItem("ks_s",JSON.stringify(S));localStorage.setItem("ks_p",JSON.stringify(PR))}catch(e){}};
+let U=[],DAYS=[];
+function pageOf(g){let l=0,h=603;while(l<h){const m=(l+h+1)>>1;if(P[m]<=g)l=m;else h=m-1}return l+1}
+function build(){
+  const order=[];for(let s=113;s>=1;s--)order.push(s);if(S.dir!="nas")order.reverse();
+  const pcs=[];let pos=0;
+  for(const s of order){let a=cum[s]+1;const ge=cum[s+1];while(a<=ge){const pg=pageOf(a),e=pg<604?P[pg]-1:TOT,b=Math.min(ge,e);pcs.push({a,b,pg,s});a=b+1}}
+  const pi=N.indexOf(S.prev);let skip=new Set();
+  if(pi>=1){const i0=order.indexOf(pi);for(let i=0;i<=i0;i++)skip.add(order[i])}
+  U=[];
+  if(S.mode=="ayat"){
+    const n=Math.max(1,S.n|0||1);let cur=[],left=n;
+    for(const p of pcs){if(skip.has(p.s))continue;let a=p.a;while(a<=p.b){const t=Math.min(left,p.b-a+1);cur.push([a,a+t-1]);a+=t;left-=t;if(!left){U.push(cur);cur=[];left=n}}}
+    if(cur.length)U.push(cur);
+  }else{
+    const G=[];for(const p of pcs){const L=G[G.length-1];if(L&&L.pg==p.pg)L.r.push([p.a,p.b,p.s]);else G.push({pg:p.pg,r:[[p.a,p.b,p.s]]})}
+    const all=[];
+    for(const g of G){
+      let rs=g.r.filter(x=>!skip.has(x[2])).map(x=>[x[0],x[1]]);if(!rs.length)continue;
+      if(S.mode=="half"){const tot=sz(rs);if(tot>1){
+        let cut=null,bd=1e9,acc=0;
+        for(let i=0;i<rs.length-1;i++){acc+=rs[i][1]-rs[i][0]+1;const d=Math.abs(acc-tot/2);if(d<bd){bd=d;cut=i}}
+        if(cut!==null){all.push(rs.slice(0,cut+1));all.push(rs.slice(cut+1))}
+        else{const h=Math.floor(tot/2),r=rs[0];all.push([[r[0],r[0]+h-1]]);all.push([[r[0]+h,r[1]]])}
+      }else all.push(rs)}
+      else all.push(rs);
+    }
+    U=all;
+  }
+  DAYS=[];let k=0;const d0=new Date(S.start+"T00:00:00");
+  for(let i=0;k<U.length||i==0;i++){
+    const d=new Date(d0);d.setDate(d0.getDate()+i);const w=d.getDay();
+    let o={i,d,w,t:"new"};
+    if(w==5)o.t="fri";else if(w==6)o.t="sat";else{o.k=k;o.u=U[k];k++}
+    o.rec=[];for(let j=Math.max(0,(o.k??k)-3);j<(o.k??k);j++)o.rec.push(txt(U[j]));
+    DAYS.push(o);
+  }
+}
+const ds=d=>d.getDate()+"/"+(d.getMonth()+1)+"/"+d.getFullYear();
+const dayPct=r=>!r?0:((r.n=="تم"?.4:r.n=="نصف"?.25:0)+(r.r?.3:0)+(r.f?.3:0));
+function stats(){let a=0,days=0;DAYS.forEach(o=>{const r=PR[o.i];if(o.t=="new"&&r){const s=sz(o.u);if(r.n=="تم"){a+=s;days++}else if(r.n=="نصف"){a+=s/2}}});
+  const prevA=(()=>{const pi=N.indexOf(S.prev);if(pi<1)return 0;return S.dir=="nas"?TOT-cum[pi]:cum[pi+1]-7})();
+  return{a,days,tot:U.reduce((s,u)=>s+sz(u),0),prevA}}
+function setR(i,k,v){PR[i]=PR[i]||{};if(k=="n"&&PR[i].n==v)delete PR[i].n;else PR[i][k]=v===true?(PR[i][k]?0:1):v;save();render()}
+function open(i){sel=i;tab="today";render();scrollTo(0,0)}
+function render(){
+  build();const st=stats();
+  const ti=Math.floor((new Date(todayStr()+"T00:00:00")-new Date(S.start+"T00:00:00"))/864e5);
+  if(sel===null||sel>=DAYS.length)sel=Math.min(Math.max(ti,0),DAYS.length-1);
+  document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("on",b.dataset.t==tab));
+  const end=DAYS[DAYS.length-1];
+  document.getElementById("sub").textContent=(S.dir=="nas"?"من الناس":"من البقرة")+" • "+(S.mode=="page"?"صفحة":S.mode=="half"?"نصف صفحة":S.n+" آيات")+" • الختم: "+ds(end.d);
+  const m=document.getElementById("m");
+  if(tab=="today"){
+    const o=DAYS[sel],r=PR[o.i]||{},pc=Math.round((st.prevA+st.a)/6229*100);
+    let body="";
+    if(o.t=="new")body='<div class="mut">المقطع الجديد</div><div class="big">'+txt(o.u)+'</div><div class="mut">'+sz(o.u)+' آية</div>';
+    else if(o.t=="fri")body='<div class="big">يوم الربط والتسميع</div><div class="mut">تسميع ورد الأسبوع كاملاً + سورة الكهف</div>';
+    else body='<div class="big">يوم مرن</div><div class="mut">استدراك المتأخر أو تثبيت ورد الأسبوع</div>';
+    const far=S.prev?"حزب واحد من المحفوظ السابق":"مراجعة المتراكم";
+    m.innerHTML='<div class="card"><div class="row sp"><button class="b" onclick="sel=Math.max(0,sel-1);render()">‹ السابق</button><div style="text-align:center"><b>'+DN[o.w]+'</b><div class="mut">'+ds(o.d)+' • يوم '+(o.i+1)+' من '+DAYS.length+'</div></div><button class="b" onclick="sel=Math.min(DAYS.length-1,sel+1);render()">التالي ›</button></div></div>'+
+    '<div class="card">'+body+(o.t=="new"?'<div class="row" style="margin-top:12px">'+[["تم","ok"],["نصف","mid"],["استدراك","bad"],["راحة",""]].map(x=>'<button class="b '+x[1]+(r.n==x[0]?" on":"")+'" onclick="setR('+o.i+',\'n\',\''+x[0]+'\')">'+x[0]+'</button>').join("")+'</div>':"")+'</div>'+
+    '<div class="card"><div class="row sp"><div><div class="mut">مراجعة القريب</div>'+(o.t=="new"?(o.rec.length?o.rec.join("؛ "):"لا يوجد بعد"):"ورد الأسبوع")+'</div><button class="b ok'+(r.r?" on":"")+'" onclick="setR('+o.i+',\'r\',true)">تمت</button></div><hr style="border:0;border-top:1px solid var(--line)"><div class="row sp"><div><div class="mut">مراجعة البعيد</div>'+far+'</div><button class="b ok'+(r.f?" on":"")+'" onclick="setR('+o.i+',\'f\',true)">تمت</button></div><hr style="border:0;border-top:1px solid var(--line)"><div class="row sp"><div class="mut">الاستماع التثبيتي</div><button class="b ok'+(r.l?" on":"")+'" onclick="setR('+o.i+',\'l\',true)">تم</button></div></div>'+
+    '<div class="card"><div class="row sp"><b>إنجاز الختمة</b><span>'+pc+'%</span></div><div class="bar"><i style="width:'+pc+'%"></i></div><div class="mut" style="margin-top:6px">إنجاز اليوم: '+Math.round(dayPct(r)*100)+'%</div></div>'+
+    '<div class="row"><button class="b" onclick="sel=Math.min(Math.max(0,'+ti+'),DAYS.length-1);render()">اذهب إلى اليوم</button></div>';
+  }else if(tab=="plan"){
+    const nm=Math.ceil(DAYS.length/30);mon=Math.min(mon,nm);
+    const rows=DAYS.slice((mon-1)*30,mon*30).map(o=>{const r=PR[o.i]||{};const c=r.n=="تم"?"ok":r.n=="نصف"?"mid":r.n=="استدراك"?"bad":"";
+      return '<tr class="t'+(o.i==ti?" cur":"")+'" onclick="open('+o.i+')"><td>'+DN[o.w]+'<div class="mut">'+o.d.getDate()+"/"+(o.d.getMonth()+1)+'</div></td><td>'+(o.t=="new"?txt(o.u):o.t=="fri"?'<span class="tag">ربط وتسميع + الكهف</span>':'<span class="tag">يوم مرن</span>')+'</td><td><span class="dot '+c+'"></span> <span class="dot '+(r.r?"ok":"")+'"></span> <span class="dot '+(r.f?"ok":"")+'"></span></td></tr>'}).join("");
+    m.innerHTML='<div class="chips">'+Array.from({length:nm},(_,i)=>'<button class="chip'+(i+1==mon?" on":"")+'" onclick="mon='+(i+1)+';render()">شهر '+(i+1)+'</button>').join("")+'</div><div class="card tw"><table><tr><th>اليوم</th><th>المقطع الجديد</th><th>جديد/قريب/بعيد</th></tr>'+rows+'</table></div>';
+  }else if(tab=="map"){
+    const nm=Math.ceil(DAYS.length/30);let h="";
+    for(let q=1;q<=nm;q++){const ds0=DAYS.slice((q-1)*30,q*30).filter(o=>o.t=="new");const dn=ds0.filter(o=>(PR[o.i]||{}).n=="تم").length;const p=ds0.length?Math.round(dn/ds0.length*100):0;
+      h+='<div class="card" onclick="mon='+q+';tab=\'plan\';render()" style="cursor:pointer"><div class="row sp"><b>شهر '+q+'</b><span class="mut">'+dn+' / '+ds0.length+' يوم</span></div><div class="mut">'+(ds0.length?fr([ds0[0].u[0][0],ds0[0].u[0][0]])+" ← "+fr([ds0[ds0.length-1].u.slice(-1)[0][1],ds0[ds0.length-1].u.slice(-1)[0][1]]):"")+'</div><div class="bar"><i style="width:'+p+'%"></i></div></div>'}
+    m.innerHTML='<div class="card"><div class="row sp"><b>المدة الكلية</b><span>'+(DAYS.length/30).toFixed(1)+' شهر</span></div><div class="mut">من '+ds(DAYS[0].d)+' إلى '+ds(end.d)+'</div></div>'+h;
+  }else{
+    m.innerHTML='<div class="card"><label>جهة البداية</label><select id="a"><option value="nas">من الناس</option><option value="baq">من البقرة</option></select>'+
+    '<label>تاريخ بداية الخطة</label><input type="date" id="b"><label>آخر سورة محفوظة سابقاً</label><select id="c"><option value="">لا يوجد محفوظ سابق</option>'+N.slice(1).map(x=>'<option>'+x+'</option>').join("")+'</select>'+
+    '<label>مقدار الحفظ اليومي</label><select id="d"><option value="page">صفحة كاملة</option><option value="half">نصف صفحة</option><option value="ayat">عدد آيات معين</option></select>'+
+    '<div id="e"><label>عدد الآيات يومياً</label><input type="number" id="f" min="1" max="100"></div>'+
+    '<p class="mut">أيام الحفظ: الأحد إلى الخميس. الجمعة للربط والتسميع وسورة الكهف، والسبت يوم مرن.</p>'+
+    '<div class="row"><button class="b pri" onclick="applyS()">تطبيق الخطة</button><button class="b bad" onclick="if(confirm(\'مسح كل التقدم المسجل؟\')){PR={};save();render()}">مسح التقدم</button></div></div>';
+    a.value=S.dir;b.value=S.start;c.value=S.prev;d.value=S.mode;f.value=S.n;e.style.display=S.mode=="ayat"?"":"none";d.onchange=()=>e.style.display=d.value=="ayat"?"":"none";
+  }
+}
+function applyS(){S.dir=a.value;S.start=b.value||todayStr();S.prev=c.value;S.mode=d.value;S.n=Math.max(1,+f.value||10);save();sel=null;tab="today";render()}
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{tab=b.dataset.t;render();scrollTo(0,0)});
+render();
+</script>
+</body>
+</html>
