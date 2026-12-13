@@ -32,111 +32,237 @@ select,input[type=date],input[type=number]{width:100%;padding:10px;border:1px so
 .chip{padding:6px 12px;border-radius:99px;border:1px solid var(--line);background:var(--card);cursor:pointer;white-space:nowrap}.chip.on{background:var(--pri);color:#fff;border-color:var(--pri)}
 .chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:8px;margin-bottom:8px}
 .dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--line)}.dot.ok{background:var(--ok)}.dot.mid{background:var(--mid)}.dot.bad{background:var(--bad)}
-.tag{display:inline-block;background:var(--pri2);color:var(--pri);border-radius:8px;padding:1px 8px;font-size:13px}
+.s{padding:4px 9px;font-size:13px}.chip.mid{background:var(--mid);color:#fff;border-color:var(--mid)}.chip.nw{background:#2b6cb0;color:#fff;border-color:#2b6cb0}.wc{display:flex;flex-wrap:wrap;gap:6px}.mb{position:fixed;inset:0;background:#0007;z-index:30;display:flex;align-items:center;justify-content:center;padding:20px}.mb .card{max-width:420px;width:100%}#tst{position:fixed;bottom:90px;inset-inline:16px;margin:auto;max-width:380px;background:#222;color:#fff;border-radius:12px;padding:10px 14px;text-align:center;z-index:31;display:none}textarea{width:100%;min-height:90px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);padding:8px;font:inherit}.tag{display:inline-block;background:var(--pri2);color:var(--pri);border-radius:8px;padding:1px 8px;font-size:13px}
 </style>
 </head>
 <body>
-<header><h1>مُتابع ختم القرآن الكريم</h1><small id="sub"></small></header>
+<header><div class="row sp"><h1>مُتابع ختم القرآن الكريم</h1><span><button class="chip" onclick="fz(-10)">أ−</button> <button class="chip" onclick="fz(10)">أ+</button></span></div><small id="sub"></small></header>
 <main id="m"></main>
+<div id="md" style="display:none"></div><div id="tst"></div>
 <nav><button data-t="today">اليوم</button><button data-t="plan">الخطة</button><button data-t="map">الخارطة</button><button data-t="set">الإعدادات</button></nav>
 <script>
 const D={"n":["الفاتحة","البقرة","آل عمران","النساء","المائدة","الأنعام","الأعراف","الأنفال","التوبة","يونس","هود","يوسف","الرعد","إبراهيم","الحجر","النحل","الإسراء","الكهف","مريم","طه","الأنبياء","الحج","المؤمنون","النور","الفرقان","الشعراء","النمل","القصص","العنكبوت","الروم","لقمان","السجدة","الأحزاب","سبأ","فاطر","يس","الصافات","ص","الزمر","غافر","فصلت","الشورى","الزخرف","الدخان","الجاثية","الأحقاف","محمد","الفتح","الحجرات","ق","الذاريات","الطور","النجم","القمر","الرحمن","الواقعة","الحديد","المجادلة","الحشر","الممتحنة","الصف","الجمعة","المنافقون","التغابن","الطلاق","التحريم","الملك","القلم","الحاقة","المعارج","نوح","الجن","المزمل","المدثر","القيامة","الإنسان","المرسلات","النبأ","النازعات","عبس","التكوير","الانفطار","المطففين","الانشقاق","البروج","الطارق","الأعلى","الغاشية","الفجر","البلد","الشمس","الليل","الضحى","الشرح","التين","العلق","القدر","البينة","الزلزلة","العاديات","القارعة","التكاثر","العصر","الهمزة","الفيل","قريش","الماعون","الكوثر","الكافرون","النصر","المسد","الإخلاص","الفلق","الناس"],"c":[7,286,200,176,120,165,206,75,129,109,123,111,43,52,99,128,111,110,98,135,112,78,118,64,77,227,93,88,69,60,34,30,73,54,45,83,182,88,75,85,54,53,89,59,37,35,38,29,18,45,60,49,62,55,78,96,29,22,24,13,14,11,11,18,12,12,30,52,52,44,28,28,20,56,40,31,50,40,46,42,29,19,36,25,22,17,19,26,30,20,15,21,11,8,8,19,5,8,8,11,11,8,3,9,5,4,7,3,6,3,5,4,5,6],"p":[1,8,14,20,26,32,38,44,50,56,62,68,74,80,86,92,98,104,110,116,122,128,134,140,146,151,157,163,169,175,181,187,193,199,205,211,217,223,229,235,241,247,253,259,265,271,277,283,289,294,302,309,317,324,332,339,346,354,361,369,376,383,391,398,406,413,420,428,435,443,450,457,465,472,480,487,494,500,506,512,518,524,530,536,541,547,553,559,565,571,577,582,588,594,600,606,612,618,624,629,635,641,647,653,659,665,676,681,687,692,698,703,709,714,720,725,730,736,741,747,752,758,763,769,774,780,785,790,798,805,812,819,826,834,841,848,855,862,869,877,884,891,898,905,912,920,927,934,941,948,955,963,971,979,987,995,1003,1011,1019,1027,1035,1043,1051,1058,1066,1074,1082,1090,1098,1106,1114,1122,1130,1138,1146,1154,1161,1169,1176,1184,1191,1199,1206,1214,1221,1229,1236,1243,1249,1255,1261,1267,1273,1279,1286,1292,1298,1304,1310,1316,1322,1329,1335,1341,1347,1353,1359,1365,1373,1381,1389,1397,1404,1412,1420,1428,1436,1443,1451,1459,1467,1483,1491,1499,1507,1515,1524,1532,1540,1548,1556,1565,1573,1581,1589,1605,1613,1621,1629,1637,1645,1653,1661,1669,1677,1685,1693,1701,1708,1715,1721,1727,1733,1739,1745,1759,1766,1774,1781,1789,1796,1803,1820,1836,1853,1869,1886,1911,1920,1928,1937,1945,1954,1962,1971,1979,1988,1996,2005,2013,2022,2030,2040,2049,2058,2067,2077,2086,2095,2104,2114,2123,2132,2151,2160,2169,2178,2187,2196,2206,2215,2224,2233,2242,2251,2264,2276,2288,2300,2313,2325,2337,2363,2376,2390,2403,2417,2430,2444,2457,2471,2484,2496,2507,2518,2529,2540,2552,2563,2574,2585,2596,2604,2612,2620,2628,2635,2643,2651,2659,2667,2674,2689,2704,2719,2733,2748,2763,2778,2792,2799,2805,2812,2818,2824,2831,2837,2844,2850,2866,2876,2885,2895,2905,2914,2924,2933,2956,2979,3002,3024,3047,3070,3092,3115,3138,3160,3171,3181,3191,3202,3212,3222,3233,3243,3261,3268,3275,3283,3290,3297,3305,3312,3319,3327,3334,3349,3357,3364,3372,3380,3387,3395,3403,3419,3428,3436,3445,3453,3462,3470,3479,3487,3496,3504,3514,3524,3534,3542,3549,3556,3564,3571,3578,3586,3593,3600,3607,3615,3623,3631,3638,3646,3654,3668,3674,3681,3687,3694,3700,3720,3734,3748,3762,3776,3789,3815,3841,3867,3893,3919,3945,3971,3986,4001,4015,4030,4045,4067,4074,4082,4089,4097,4104,4112,4119,4127,4143,4151,4160,4168,4177,4185,4194,4202,4211,4219,4228,4237,4246,4255,4264,4273,4281,4289,4296,4304,4311,4319,4339,4352,4365,4377,4390,4403,4415,4435,4455,4474,4484,4493,4502,4518,4525,4532,4539,4546,4556,4565,4575,4584,4590,4596,4602,4608,4619,4625,4631,4646,4661,4691,4706,4721,4753,4769,4785,4806,4827,4861,4875,4889,4922,4941,4961,5004,5028,5052,5082,5088,5094,5100,5105,5111,5116,5122,5133,5139,5145,5151,5156,5160,5171,5178,5184,5195,5200,5209,5218,5224,5230,5236,5242,5252,5262,5290,5307,5342,5359,5391,5406,5434,5448,5462,5476,5486,5515,5534,5572,5603,5613,5648,5673,5693,5736,5759,5801,5830,5861,5873,5910,5932,5959,5981,6009,6034,6070,6099,6126,6135,6153,6177,6194,6208,6222]};
 const N=D.n,C=D.c,P=D.p,TOT=6236,DN=["الأحد","الإثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"];
+const $=i=>document.getElementById(i);
 const cum=[0];C.forEach(c=>cum.push(cum[cum.length-1]+c));
 const loc=g=>{let i=0;while(cum[i+1]<g)i++;return[i,g-cum[i]]};
 const fr=r=>{const[a,x]=loc(r[0]),[b,y]=loc(r[1]);return a==b?N[a]+" ("+x+(y>x?"–"+y:"")+")":N[a]+" ("+x+") إلى "+N[b]+" ("+y+")"};
-const txt=u=>u.map(fr).join(" ثم ");
+const mg=u=>{const o=[];for(const r of u){const l=o[o.length-1];if(l&&r[0]==l[1]+1&&loc(r[0])[0]==loc(l[1])[0])l[1]=r[1];else o.push([r[0],r[1]])}return o};
+const txt=u=>(u=mg(u)).length>4?fr(u[0])+" … "+fr(u[u.length-1])+" ("+u.length+" مقاطع)":u.map(fr).join(" ثم ");
 const sz=u=>u.reduce((s,r)=>s+r[1]-r[0]+1,0);
+const toArr=r=>{const a=new Uint8Array(TOT+2);(r||[]).forEach(x=>{for(let i=x[0];i<=x[1];i++)a[i]=1});return a};
+const toR=a=>{const r=[];let s=0;for(let i=1;i<=TOT+1;i++){if(a[i]&&!s)s=i;else if(!a[i]&&s){r.push([s,i-1]);s=0}}return r};
+const sub=(a,b,m)=>{const o=[];let s=0;for(let i=a;i<=b+1;i++){const f=i<=b&&!m[i];if(f&&!s)s=i;else if(!f&&s){o.push([s,i-1]);s=0}}return o};
+const cnt=a=>{let c=0;for(let i=1;i<=TOT;i++)c+=a[i];return c};
 const todayStr=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
-let S={dir:"nas",start:todayStr(),prev:"",mode:"page",n:10},PR={},tab="today",sel=null,mon=1;
-try{const a=localStorage.getItem("ks_s");if(a)S=Object.assign(S,JSON.parse(a));const b=localStorage.getItem("ks_p");if(b)PR=JSON.parse(b)}catch(e){}
-const save=()=>{try{localStorage.setItem("ks_s",JSON.stringify(S));localStorage.setItem("ks_p",JSON.stringify(PR))}catch(e){}};
-let U=[],DAYS=[];
+const defWd=()=>["m","m","m","m","m","r","f"];
+const defS=()=>({dir:"nas",start:todayStr(),mode:"page",n:10,pg:2,near:{u:"auto",n:3},far:{u:"auto",n:5},wd:defWd(),mem:[[1,7]]});
+function normS(o){const src=o||{};o=Object.assign(defS(),src);if(src.rv>0&&!src.far)o.far={u:"page",n:src.rv};delete o.rv;
+  if(o.prev!==undefined){const pi=N.indexOf(o.prev),a=new Uint8Array(TOT+2);for(let i=1;i<=7;i++)a[i]=1;
+    if(pi>=1){const r=o.dir=="nas"?[cum[pi]+1,TOT]:[8,cum[pi+1]];for(let i=r[0];i<=r[1];i++)a[i]=1}
+    o.mem=toR(a);delete o.prev}
+  if(!o.wd||o.wd.length!=7)o.wd=defWd();return o}
+let S=defS(),PR={},H=[],UP={fs:100},tab="today",sel=null,mon=1,monSet=0,AV=null,amon=1,D2=null,E=null,PL=null,DAYS=[],U=[];
+try{const a=localStorage.getItem("ks_s");if(a)S=normS(JSON.parse(a));const b=localStorage.getItem("ks_p");if(b)PR=JSON.parse(b);const h=localStorage.getItem("ks_h");if(h)H=JSON.parse(h);const u=localStorage.getItem("ks_u");if(u)UP=Object.assign(UP,JSON.parse(u))}catch(e){}
+const save=()=>{try{localStorage.setItem("ks_s",JSON.stringify(S));localStorage.setItem("ks_p",JSON.stringify(PR));localStorage.setItem("ks_h",JSON.stringify(H));localStorage.setItem("ks_u",JSON.stringify(UP))}catch(e){}};
+function toast(s){const t=$("tst");t.textContent=s;t.style.display="block";setTimeout(()=>t.style.display="none",2600)}
+function ask(msg,fn){const m=$("md");m.innerHTML='<div class="mb"><div class="card"><p>'+msg+'</p><div class="row"><button class="b pri" id="myes">نعم</button><button class="b" id="mno">إلغاء</button></div></div></div>';m.style.display="block";$("myes").onclick=()=>{m.style.display="none";fn()};$("mno").onclick=()=>m.style.display="none"}
+function fz(d){UP.fs=Math.min(150,Math.max(80,UP.fs+d));save();document.body.style.fontSize=UP.fs/100*16+"px"}
 function pageOf(g){let l=0,h=603;while(l<h){const m=(l+h+1)>>1;if(P[m]<=g)l=m;else h=m-1}return l+1}
-function build(){
-  const order=[];for(let s=113;s>=1;s--)order.push(s);if(S.dir!="nas")order.reverse();
-  const pcs=[];let pos=0;
-  for(const s of order){let a=cum[s]+1;const ge=cum[s+1];while(a<=ge){const pg=pageOf(a),e=pg<604?P[pg]-1:TOT,b=Math.min(ge,e);pcs.push({a,b,pg,s});a=b+1}}
-  const pi=N.indexOf(S.prev);let skip=new Set();
-  if(pi>=1){const i0=order.indexOf(pi);for(let i=0;i<=i0;i++)skip.add(order[i])}
-  U=[];
-  if(S.mode=="ayat"){
-    const n=Math.max(1,S.n|0||1);let cur=[],left=n;
-    for(const p of pcs){if(skip.has(p.s))continue;let a=p.a;while(a<=p.b){const t=Math.min(left,p.b-a+1);cur.push([a,a+t-1]);a+=t;left-=t;if(!left){U.push(cur);cur=[];left=n}}}
-    if(cur.length)U.push(cur);
-  }else{
-    const G=[];for(const p of pcs){const L=G[G.length-1];if(L&&L.pg==p.pg)L.r.push([p.a,p.b,p.s]);else G.push({pg:p.pg,r:[[p.a,p.b,p.s]]})}
-    const all=[];
-    for(const g of G){
-      let rs=g.r.filter(x=>!skip.has(x[2])).map(x=>[x[0],x[1]]);if(!rs.length)continue;
-      if(S.mode=="half"){const tot=sz(rs);if(tot>1){
-        let cut=null,bd=1e9,acc=0;
-        for(let i=0;i<rs.length-1;i++){acc+=rs[i][1]-rs[i][0]+1;const d=Math.abs(acc-tot/2);if(d<bd){bd=d;cut=i}}
-        if(cut!==null){all.push(rs.slice(0,cut+1));all.push(rs.slice(cut+1))}
-        else{const h=Math.floor(tot/2),r=rs[0];all.push([[r[0],r[0]+h-1]]);all.push([[r[0]+h,r[1]]])}
-      }else all.push(rs)}
-      else all.push(rs);
-    }
-    U=all;
-  }
-  DAYS=[];let k=0;const d0=new Date(S.start+"T00:00:00");
-  for(let i=0;k<U.length||i==0;i++){
-    const d=new Date(d0);d.setDate(d0.getDate()+i);const w=d.getDay();
-    let o={i,d,w,t:"new"};
-    if(w==5)o.t="fri";else if(w==6)o.t="sat";else{o.k=k;o.u=U[k];k++}
-    o.rec=[];for(let j=Math.max(0,(o.k??k)-3);j<(o.k??k);j++)o.rec.push(txt(U[j]));
-    DAYS.push(o);
-  }
-}
+function mk(S){
+  const m=toArr(S.mem),ord=[];for(let s=113;s>=0;s--)ord.push(s);if(S.dir!="nas")ord.reverse();
+  const G=[];
+  for(const s of ord){let a=cum[s]+1;const ge=cum[s+1];while(a<=ge){const pg=pageOf(a),e=pg<604?P[pg]-1:TOT,b=Math.min(ge,e),rs=sub(a,b,m),L=G[G.length-1];if(L&&L.pg==pg)L.r.push(...rs);else G.push({pg,r:rs});a=b+1}}
+  const Gs=G.map(g=>g.r).filter(r=>r.length);let U=[];
+  if(S.mode=="ayat"){const n=Math.max(1,S.n|0||1);let cur=[],left=n;
+    for(const r of Gs)for(const x of r){let a=x[0];while(a<=x[1]){const t=Math.min(left,x[1]-a+1);cur.push([a,a+t-1]);a+=t;left-=t;if(!left){U.push(cur);cur=[];left=n}}}
+    if(cur.length)U.push(cur)}
+  else if(S.mode=="half"){for(const rs of Gs){const tot=sz(rs);if(tot>1){let cut=null,bd=1e9,acc=0;
+      for(let i=0;i<rs.length-1;i++){acc+=rs[i][1]-rs[i][0]+1;const d=Math.abs(acc-tot/2);if(d<bd){bd=d;cut=i}}
+      if(cut!==null){U.push(rs.slice(0,cut+1));U.push(rs.slice(cut+1))}
+      else{const h=Math.floor(tot/2),r=rs[0];U.push([[r[0],r[0]+h-1]]);U.push([[r[0]+h,r[1]]])}}else U.push(rs)}}
+  else{const k=S.mode=="pages"?Math.max(1,S.pg|0||1):1;for(let i=0;i<Gs.length;i+=k)U.push([].concat(...Gs.slice(i,i+k)))}
+  const wd=S.wd.slice();if(!wd.includes("m"))wd[0]="m";
+  const DAYS=[],d0=new Date(S.start+"T00:00:00");let k=0;
+  for(let i=0;(k<U.length||i==0)&&i<20000;i++){const d=new Date(d0);d.setDate(d0.getDate()+i);const w=d.getDay(),ty=wd[w];
+    const o={i,d,w,kk:k,t:ty=="m"?"new":ty=="r"?"fri":"sat"};if(ty=="m"){o.k=k;o.u=U[k];k++}DAYS.push(o)}
+  const RP=[];for(let p=1;p<=604;p++){const a=P[p-1],b=p<604?P[p]-1:TOT;let f=0,l=0;for(let i=a;i<=b;i++)if(m[i]){if(!f)f=i;l=i}if(f)RP.push({f,l})}
+  return{U,DAYS,RP}}
+function doneArr(pl,PRx){const a=new Uint8Array(TOT+2);pl.DAYS.forEach(o=>{const r=PRx[o.i];if(o.t!="new"||!r)return;
+  if(r.n=="تم")o.u.forEach(x=>{for(let i=x[0];i<=x[1];i++)a[i]=1});
+  else if(r.n=="نصف"){let h=Math.ceil(sz(o.u)/2);for(const x of o.u)for(let i=x[0];i<=x[1]&&h>0;i++,h--)a[i]=1}});return a}
 const ds=d=>d.getDate()+"/"+(d.getMonth()+1)+"/"+d.getFullYear();
 const dayPct=r=>!r?0:((r.n=="تم"?.4:r.n=="نصف"?.25:0)+(r.r?.3:0)+(r.f?.3:0));
-function stats(){let a=0,days=0;DAYS.forEach(o=>{const r=PR[o.i];if(o.t=="new"&&r){const s=sz(o.u);if(r.n=="تم"){a+=s;days++}else if(r.n=="نصف"){a+=s/2}}});
-  const prevA=(()=>{const pi=N.indexOf(S.prev);if(pi<1)return 0;return S.dir=="nas"?TOT-cum[pi]:cum[pi+1]-7})();
-  return{a,days,tot:U.reduce((s,u)=>s+sz(u),0),prevA}}
+const mlab=s=>s.mode=="page"?"صفحة":s.mode=="half"?"نصف صفحة":s.mode=="pages"?s.pg+" صفحات":s.n+" آيات";
+const mr=(m,a,b)=>{const o=[];let s=0;for(let i=a;i<=b+1;i++){const f=i<=b&&m[i];if(f&&!s)s=i;else if(!f&&s){o.push([s,i-1]);s=0}}return o};
+function memAt(o){const m=toArr(S.mem);for(let j=0;j<o.kk;j++)for(const r of U[j])for(let i=r[0];i<=r[1];i++)m[i]=1;return m}
+const cm=c=>c.m||(c.u=="auto"?"auto":"cnt");
+function rngTxt(g){g=g||{};const cl=(v,a,b)=>Math.max(a,Math.min(b,+v||a));let a,b,pre="";
+  if(g.t=="page"){let x=cl(g.pa,1,604),y=cl(g.pb,1,604);if(x>y)[x,y]=[y,x];a=P[x-1];b=y<604?P[y]-1:TOT;pre="ص "+x+(y>x?"–"+y:"")+": "}
+  else if(g.t=="ayat"){a=cum[cl(g.sa,0,113)]+cl(g.aa,1,C[cl(g.sa,0,113)]);b=cum[cl(g.sb,0,113)]+cl(g.ab,1,C[cl(g.sb,0,113)]);if(a>b)[a,b]=[b,a]}
+  else{let x=cl(g.a,0,113),y=cl(g.b,0,113);if(x>y)[x,y]=[y,x];a=cum[x]+1;b=cum[y+1]}
+  return pre+fr([a,b])}
+function near(o){const c=(PR[o.i]||{}).nv||S.near||{u:"auto"};if(o.t!="new")return "ورد الأسبوع";
+  if(cm(c)=="rng")return rngTxt(c.g);
+  if(cm(c)=="auto"){const rec=[];for(let j=Math.max(0,o.kk-3);j<o.kk;j++)rec.push(txt(U[j]));return rec.length?rec.join("؛ "):"لا يوجد بعد"}
+  const rs=[];for(let j=0;j<o.kk;j++)for(const r of U[j])rs.push(r);
+  const n=c.n,out=[],pg=new Set(),su=new Set();let left=n,stop=false;
+  for(let i=rs.length-1;i>=0&&!stop;i--){const r=rs[i];let b=r[1];
+    while(b>=r[0]){
+      if(c.u=="ayat"){const t=Math.min(left,b-r[0]+1);out.push([b-t+1,b]);left-=t;b-=t;if(!left){stop=true;break}}
+      else{const key=c.u=="page"?pageOf(b):loc(b)[0],set=c.u=="page"?pg:su;
+        if(!set.has(key)){if(set.size>=n){stop=true;break}set.add(key)}
+        const a=Math.max(r[0],c.u=="page"?P[key-1]:cum[key]+1);out.push([a,b]);b=a-1}}}
+  return out.length?txt(out.reverse()):"لا يوجد بعد"}
+function far(o){const c=(PR[o.i]||{}).fv||S.far||{u:"auto"};
+  if(o.t!="new"||cm(c)=="auto")return cnt(toArr(S.mem))>7?"حزب واحد من المحفوظ السابق":"مراجعة المتراكم";
+  if(cm(c)=="rng")return rngTxt(c.g);
+  const m=memAt(o),n=c.n,rg=[];let L,take;
+  if(c.u=="ayat"){const R=toR(m);L=cnt(m);if(!L)return "لا يوجد بعد";const st=(o.k*n)%L;
+    take=(from,k)=>{let pos=0;for(const r of R){const len=r[1]-r[0]+1;if(from<pos+len&&k>0){const a=r[0]+Math.max(0,from-pos),t=Math.min(k,r[1]-a+1);rg.push([a,a+t-1]);k-=t;from+=t}pos+=len}};
+    take(st,Math.min(n,L-st));if(st+n>L)take(0,Math.min(n-(L-st),L))}
+  else{const list=[];
+    if(c.u=="page"){for(let p=1;p<=604;p++){const a=P[p-1],b=p<604?P[p]-1:TOT;if(mr(m,a,b).length)list.push([a,b])}}
+    else{for(let s=0;s<114;s++)if(mr(m,cum[s]+1,cum[s+1]).length)list.push([cum[s]+1,cum[s+1]])}
+    L=list.length;if(!L)return "لا يوجد بعد";const st=(o.k*n)%L;
+    for(let j=0;j<Math.min(n,L);j++){const x=list[(st+j)%L];rg.push(...mr(m,x[0],x[1]))}}
+  return "مراجعة المحفوظ: "+txt(rg)}
 function setR(i,k,v){PR[i]=PR[i]||{};if(k=="n"&&PR[i].n==v)delete PR[i].n;else PR[i][k]=v===true?(PR[i][k]?0:1):v;save();render()}
-function open(i){sel=i;tab="today";render();scrollTo(0,0)}
+function allDone(i,isNew){PR[i]=PR[i]||{};if(isNew)PR[i].n="تم";PR[i].r=1;PR[i].f=1;PR[i].l=1;save();render()}
+function note(i,v){PR[i]=PR[i]||{};PR[i].t=v;save()}
+function go(t){const was=tab;tab=t;E=null;AV=null;if(t=="set"&&(was!="set"||!D2))initD();render();scrollTo(0,0)}
+function open(i){sel=i;go("today")}
+const mfor=(dir,name)=>{const a=new Uint8Array(TOT+2);for(let i=1;i<=7;i++)a[i]=1;const pi=N.indexOf(name);if(pi>=1){const r=dir=="nas"?[cum[pi]+1,TOT]:[8,cum[pi+1]];for(let i=r[0];i<=r[1];i++)a[i]=1}return a};
+function detect(a,dir){const s=JSON.stringify(toR(a));if(s==JSON.stringify([[1,7]]))return "";for(let i=1;i<114;i++)if(JSON.stringify(toR(mfor(dir,N[i])))==s)return N[i];return "keep"}
+const memOf=d=>d.prevSel=="keep"?d.mem:mfor(d.dir,d.prevSel);
+const dg={t:"sura",a:77,b:113,pa:582,pb:604,sa:77,aa:1,sb:77,ab:40};
+const cp=c=>Object.assign({u:"auto",n:3},c,{g:Object.assign({},dg,(c||{}).g)});
+function initD(){if(!PL)PL=mk(S);const hp=Object.keys(PR).length>0,da=doneArr(PL,PR),bm=toArr(S.mem),a=new Uint8Array(TOT+2);for(let i=1;i<=TOT;i++)a[i]=bm[i]|da[i];
+  let la=null;if(hp)PL.DAYS.forEach(o=>{const q=(PR[o.i]||{}).n;if(o.t=="new"&&(q=="تم"||q=="نصف"))la=o.d});
+  const au=la?(()=>{const d=new Date(la);d.setDate(d.getDate()+1);return iso(d)})():S.start;
+  D2={dir:S.dir,start:au,auto:au,last:la?iso(la):null,mode:S.mode,n:S.n,pg:S.pg||2,near:cp(S.near),far:cp(S.far),wd:S.wd.slice(),mem:a,prevSel:hp?"keep":detect(a,S.dir)};D2.keep=D2.prevSel=="keep"}
+function dtNote(){const e=$("gDt");if(!e)return;const f=s=>{const d=new Date(s+"T00:00:00");return DN[d.getDay()]+" "+ds(d)};
+  const man=D2.start!=D2.auto,hp=Object.keys(PR).length>0;
+  e.innerHTML='<div class="card" style="margin:8px 0 0;background:var(--pri2)"><b>🔔 '+(man?"عدّلت تاريخ البداية يدوياً":hp?"تاريخ البداية تلقائي":"تاريخ بداية الخطة")+'</b><div>الخطة الجديدة تبدأ يوم: <b>'+f(D2.start)+'</b></div><div class="mut">'+(hp&&D2.last?'آخر إنجاز لك كان يوم '+f(D2.last)+'، ولذلك يبدأ التعديل الجديد من اليوم التالي له. ':"")+'هذا هو التاريخ الذي يبدأ منه التعديل الجديد، ويمكنك تغييره من الحقل أعلاه.</div>'+(man&&hp?'<button class="chip" style="margin-top:6px" onclick="D2.start=D2.auto;$(\'gDi\').value=D2.auto;dtNote();pv()">استعادة التاريخ التلقائي</button>':'')+'</div>'}
+function sumShow(oS,nS,hp,oldA){const f=s=>{const d=new Date(s+"T00:00:00");return DN[d.getDay()]+" "+ds(d)},L=[],
+  row=(l,nv,ov)=>L.push('<div class="row sp" style="padding:5px 0;border-bottom:1px solid var(--line)"><span class="mut">'+l+'</span><span style="text-align:left">'+nv+(ov!=null&&ov!=nv?' <span class="tag">تغيّر • كان: '+ov+'</span>':'')+'</span></div>'),
+  dr=s=>s.dir=="nas"?"من الناس":"من البقرة",wdt=s=>s.wd.map((x,i)=>x=="m"?DN[i]:null).filter(Boolean).join("، "),pl=mk(nS),en=pl.DAYS[pl.DAYS.length-1];
+  row("بداية الخطة الجديدة","<b>"+f(nS.start)+"</b>");row("جهة البداية",dr(nS),dr(oS));row("مقدار الحفظ",mlab(nS),mlab(oS));row("أيام الحفظ",wdt(nS),wdt(oS));
+  row("المحفوظ السابق",cnt(toArr(nS.mem))+" آية",cnt(toArr(oS.mem))+" آية");row("الختم المتوقع",ds(en.d)+" ("+(pl.DAYS.length/30).toFixed(1)+" شهر)");
+  const m=$("md");m.innerHTML='<div class="mb"><div class="card"><b>✅ تم تعديل الخطة</b><div style="margin:8px 0">'+L.join("")+'</div>'+(hp?'<div class="mut">حُفظت خطتك السابقة وإنجازك فيها ('+oldA+' آية) وهي ظاهرة في قائمة الخطة.</div>':"")+'<button class="b pri" id="mok" style="margin-top:10px">حسناً</button></div></div>';m.style.display="block";$("mok").onclick=()=>m.style.display="none"}
+function applyD(){const hp=Object.keys(PR).length>0;
+  if(!D2.wd.includes("m")){toast("اختر يوماً واحداً على الأقل للحفظ");return}
+  const oS=S,oldA=hp?cnt(doneArr(PL,PR)):0;if(hp)H.push({S:JSON.parse(JSON.stringify(S)),PR,end:todayStr()});
+  S={dir:D2.dir,start:D2.start||todayStr(),mode:D2.mode,n:D2.n,pg:D2.pg,near:D2.near,far:D2.far,wd:D2.wd.slice(),mem:toR(memOf(D2))};PR={};D2=null;sel=null;mon=1;monSet=0;save();go("today");sumShow(oS,S,hp,oldA)}
+function editRv(k,i){E={k,i,c:cp(((PR[i]||{})[k=="near"?"nv":"fv"])||S[k])};render()}
+function rvBox(k,i){if(!E||E.k!=k||E.i!=i)return "";const key=k=="near"?"nv":"fv",had=PR[i],r=had||(PR[i]={}),old=r[key];r[key]=E.c;
+  const o=DAYS[i],tx=k=="near"?near(o):far(o);if(old===undefined)delete r[key];else r[key]=old;if(!had&&!Object.keys(r).length)delete PR[i];
+  return '<div class="card" style="margin:10px 0 0;background:var(--pri2)">'+rvEd()+'<div class="mut" style="margin:8px 0">المعاينة: <b>'+tx+'</b></div><div class="row"><button class="b pri" onclick="svRv(0)">حفظ لهذا اليوم</button><button class="b" onclick="svRv(1)">تعميم على كل الأيام</button>'+(old?'<button class="b" onclick="svRv(2)">العودة للإعداد العام</button>':'')+'<button class="b" onclick="E=null;render()">إلغاء</button></div></div>'}
+function svRv(m){const key=E.k=="near"?"nv":"fv",i=E.i;PR[i]=PR[i]||{};
+  if(m==0)PR[i][key]=cp(E.c);else{if(m==1)S[E.k]=cp(E.c);delete PR[i][key]}
+  if(!Object.keys(PR[i]).length)delete PR[i];E=null;save();render();toast(m==0?"تم حفظ مراجعة هذا اليوم":m==1?"تم تعميمها على كل الأيام":"عاد اليوم للإعداد العام")}
+const esc=s=>String(s).replace(/</g,"&lt;");
+function plansCard(){
+  const all=H.map(x=>({x})).concat([{x:{S,PR},cur:1}]),b0=cnt(toArr((H[0]?H[0].S:S).mem));let tot=b0,rows="";
+  all.forEach((p,i)=>{const pl=p.cur?PL:mk(p.x.S),c=cnt(doneArr(pl,p.x.PR)),dn=pl.DAYS.filter(o=>(p.x.PR[o.i]||{}).n=="تم").length;tot+=c;
+    rows+='<div class="card" style="margin:8px 0 0;'+(p.cur?'border-color:var(--pri)':'cursor:pointer')+'"'+(p.cur?'':' onclick="AV='+i+';amon=1;render()"')+'><div class="row sp"><b>خطة '+(i+1)+(p.cur?" (الحالية)":"")+'</b><span class="tag">'+c+' آية ≈ '+(c/TOT*604).toFixed(1)+' صفحة</span></div><div class="mut">'+(p.x.S.dir=="nas"?"من الناس":"من البقرة")+' • '+mlab(p.x.S)+' • من '+p.x.S.start+(p.cur?"":" إلى "+p.x.end)+' • أيام تم: '+dn+(p.cur?"":" • اضغط للتفاصيل")+'</div></div>'});
+  return '<div class="card"><div class="row sp"><b>مقدار الحفظ في كل الخطط</b><span>'+tot+' آية ('+Math.round(tot/TOT*100)+'%)</span></div><div class="mut">محفوظ قبل الخطط (يشمل الفاتحة): '+b0+' آية</div>'+rows+'</div>'}
+function archView(){const x=H[AV],pl=mk(x.S),da=doneArr(pl,x.PR),nm=Math.ceil(pl.DAYS.length/30);amon=Math.min(amon,nm);let a=0,hf=0,bd=0;
+  pl.DAYS.forEach(o=>{const q=(x.PR[o.i]||{}).n;if(o.t!="new")return;if(q=="تم")a++;else if(q=="نصف")hf++;else if(q=="استدراك")bd++});
+  const rows=pl.DAYS.slice((amon-1)*30,amon*30).map(o=>{const r=x.PR[o.i]||{};return '<tr><td>'+DN[o.w]+'<div class="mut">'+ds(o.d)+'</div></td><td>'+(o.t=="new"?txt(o.u):o.t=="fri"?"ربط وتسميع":"يوم مرن")+(r.t?'<div class="mut">📝 '+esc(r.t)+'</div>':"")+'</td><td>'+(o.t=="new"?(r.n||"—"):"")+'</td></tr>'}).join("");
+  return '<div class="card"><div class="row sp"><button class="b" onclick="AV=null;render()">‹ رجوع</button><b>خطة '+(AV+1)+' (محفوظة)</b></div><div class="mut" style="margin-top:8px">'+(x.S.dir=="nas"?"من الناس":"من البقرة")+' • '+mlab(x.S)+' • من '+x.S.start+' إلى '+x.end+'</div><div style="margin-top:6px">تم: <b>'+a+'</b> • نصف: <b>'+hf+'</b> • استدراك: <b>'+bd+'</b></div><div>المحفوظ في هذه الخطة: <b>'+cnt(da)+'</b> آية ≈ '+(cnt(da)/TOT*604).toFixed(1)+' صفحة</div><button class="b pri" style="margin-top:10px" onclick="resume('+AV+')">استئناف هذه الخطة والاستكمال عليها</button></div>'+
+  '<div class="chips">'+Array.from({length:nm},(_,i)=>'<button class="chip'+(i+1==amon?" on":"")+'" onclick="amon='+(i+1)+';render()">شهر '+(i+1)+'</button>').join("")+'</div><div class="card tw"><table><tr><th>اليوم</th><th>المقطع</th><th>الحالة</th></tr>'+rows+'</table></div>'}
+function resume(i){ask("ستعود إلى هذه الخطة بكل ما أنجزته فيها، وتُحفظ خطتك الحالية في القائمة. ما حفظته في الخطط اللاحقة لن يتكرر عليك. متابعة؟",()=>{
+  const x=H[i],m=toArr(x.S.mem),hp=Object.keys(PR).length>0,add=a=>{for(let k=1;k<=TOT;k++)if(a[k])m[k]=1};
+  H.slice(i+1).forEach(y=>add(doneArr(mk(y.S),y.PR)));add(doneArr(PL,PR));
+  const cur={S:JSON.parse(JSON.stringify(S)),PR,end:todayStr()};H.splice(i,1);if(hp)H.push(cur);
+  S=normS(Object.assign({},x.S,{mem:toR(m)}));PR=x.PR;AV=null;sel=null;D2=null;monSet=0;save();go("today");toast("تمت العودة إلى الخطة")})}
+const iso=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+function tlChips(){const L=[];
+  H.forEach((x,k)=>{const nxt=H[k+1]?H[k+1].S.start:S.start,pl=mk(x.S);
+    pl.DAYS.forEach(o=>{const s=iso(o.d);if(s<nxt||(s==nxt&&(x.PR[o.i]||{}).n))L.push({o,x,k})})});
+  const oc=L.length;DAYS.forEach(o=>L.push({o}));
+  const ch=[];for(let i=0;i<L.length;i+=30)ch.push({lab:"شهر "+(i/30+1),it:L.slice(i,i+30),base:i});
+  return{ch,oc}}
+function resched(){ask("سيُحتسب ما أنجزته، وتُرتّب الأيام المتبقية بدءاً من اليوم بنفس إعدادات خطتك. متابعة؟",()=>{initD();D2.start=todayStr();applyD()})}
 function render(){
-  build();const st=stats();
+  PL=mk(S);DAYS=PL.DAYS;U=PL.U;document.body.style.fontSize=UP.fs/100*16+"px";
+  const DA=doneArr(PL,PR),BM=toArr(S.mem),AM=new Uint8Array(TOT+2);for(let i=1;i<=TOT;i++)AM[i]=BM[i]|DA[i];
+  const mc=cnt(AM),pc=Math.round(mc/TOT*100);
   const ti=Math.floor((new Date(todayStr()+"T00:00:00")-new Date(S.start+"T00:00:00"))/864e5);
   if(sel===null||sel>=DAYS.length)sel=Math.min(Math.max(ti,0),DAYS.length-1);
   document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("on",b.dataset.t==tab));
   const end=DAYS[DAYS.length-1];
-  document.getElementById("sub").textContent=(S.dir=="nas"?"من الناس":"من البقرة")+" • "+(S.mode=="page"?"صفحة":S.mode=="half"?"نصف صفحة":S.n+" آيات")+" • الختم: "+ds(end.d);
-  const m=document.getElementById("m");
+  $("sub").textContent=(S.dir=="nas"?"من الناس":"من البقرة")+" • "+mlab(S)+" • الختم: "+ds(end.d);
+  const m=$("m");
   if(tab=="today"){
-    const o=DAYS[sel],r=PR[o.i]||{},pc=Math.round((st.prevA+st.a)/6229*100);
+    const o=DAYS[sel],r=PR[o.i]||{};
+    let od=0;DAYS.forEach(x=>{if(x.i<ti&&x.t=="new"){const q=(PR[x.i]||{}).n;if(!q||q=="استدراك")od++}});
     let body="";
     if(o.t=="new")body='<div class="mut">المقطع الجديد</div><div class="big">'+txt(o.u)+'</div><div class="mut">'+sz(o.u)+' آية</div>';
-    else if(o.t=="fri")body='<div class="big">يوم الربط والتسميع</div><div class="mut">تسميع ورد الأسبوع كاملاً + سورة الكهف</div>';
+    else if(o.t=="fri")body='<div class="big">يوم الربط والتسميع</div><div class="mut">تسميع ورد الأسبوع كاملاً'+(o.w==5?" + سورة الكهف":"")+'</div>';
     else body='<div class="big">يوم مرن</div><div class="mut">استدراك المتأخر أو تثبيت ورد الأسبوع</div>';
-    const far=S.prev?"حزب واحد من المحفوظ السابق":"مراجعة المتراكم";
-    m.innerHTML='<div class="card"><div class="row sp"><button class="b" onclick="sel=Math.max(0,sel-1);render()">‹ السابق</button><div style="text-align:center"><b>'+DN[o.w]+'</b><div class="mut">'+ds(o.d)+' • يوم '+(o.i+1)+' من '+DAYS.length+'</div></div><button class="b" onclick="sel=Math.min(DAYS.length-1,sel+1);render()">التالي ›</button></div></div>'+
-    '<div class="card">'+body+(o.t=="new"?'<div class="row" style="margin-top:12px">'+[["تم","ok"],["نصف","mid"],["استدراك","bad"],["راحة",""]].map(x=>'<button class="b '+x[1]+(r.n==x[0]?" on":"")+'" onclick="setR('+o.i+',\'n\',\''+x[0]+'\')">'+x[0]+'</button>').join("")+'</div>':"")+'</div>'+
-    '<div class="card"><div class="row sp"><div><div class="mut">مراجعة القريب</div>'+(o.t=="new"?(o.rec.length?o.rec.join("؛ "):"لا يوجد بعد"):"ورد الأسبوع")+'</div><button class="b ok'+(r.r?" on":"")+'" onclick="setR('+o.i+',\'r\',true)">تمت</button></div><hr style="border:0;border-top:1px solid var(--line)"><div class="row sp"><div><div class="mut">مراجعة البعيد</div>'+far+'</div><button class="b ok'+(r.f?" on":"")+'" onclick="setR('+o.i+',\'f\',true)">تمت</button></div><hr style="border:0;border-top:1px solid var(--line)"><div class="row sp"><div class="mut">الاستماع التثبيتي</div><button class="b ok'+(r.l?" on":"")+'" onclick="setR('+o.i+',\'l\',true)">تم</button></div></div>'+
-    '<div class="card"><div class="row sp"><b>إنجاز الختمة</b><span>'+pc+'%</span></div><div class="bar"><i style="width:'+pc+'%"></i></div><div class="mut" style="margin-top:6px">إنجاز اليوم: '+Math.round(dayPct(r)*100)+'%</div></div>'+
+        const bn=od>0?'<div class="card" style="border-color:var(--mid)"><b>عندك '+od+' أيام متأخرة</b><div class="mut">يمكنك إعادة ترتيب الخطة من اليوم دون أن يضيع ما حفظته.</div><button class="b mid on" style="margin-top:8px" onclick="resched()">إعادة جدولة من اليوم</button></div>':"";
+    m.innerHTML=bn+'<div class="card"><div class="row sp"><button class="b" onclick="sel=Math.max(0,sel-1);render()">‹ السابق</button><div style="text-align:center"><b>'+DN[o.w]+'</b><div class="mut">'+ds(o.d)+' • يوم '+(o.i+1)+' من '+DAYS.length+'</div></div><button class="b" onclick="sel=Math.min(DAYS.length-1,sel+1);render()">التالي ›</button></div></div>'+
+    '<div class="card">'+body+(o.t=="new"?'<div class="row" style="margin-top:12px">'+[["تم","ok"],["نصف","mid"],["استدراك","bad"],["راحة",""]].map(x=>'<button class="b '+x[1]+(r.n==x[0]?" on":"")+'" onclick="setR('+o.i+',\'n\',\''+x[0]+'\')">'+x[0]+'</button>').join("")+'</div>':"")+'<div style="margin-top:10px"><button class="b pri" onclick="allDone('+o.i+','+(o.t=="new")+')">✓ تم كل شيء اليوم</button></div></div>'+
+    '<div class="card"><div class="row sp"><div><div class="mut">مراجعة القريب'+(r.nv?' <span class="tag">مخصصة لهذا اليوم</span>':'')+'</div>'+near(o)+'</div><span class="row" style="flex-wrap:nowrap">'+(o.t=="new"?'<button class="chip" onclick="editRv(\'near\','+o.i+')">اختر المراجعة</button>':'')+'<button class="b ok'+(r.r?" on":"")+'" onclick="setR('+o.i+',\'r\',true)">تمت</button></span></div>'+rvBox("near",o.i)+'<hr style="border:0;border-top:1px solid var(--line)"><div class="row sp"><div><div class="mut">مراجعة البعيد'+(r.fv?' <span class="tag">مخصصة لهذا اليوم</span>':'')+'</div>'+far(o)+'</div><span class="row" style="flex-wrap:nowrap">'+(o.t=="new"?'<button class="chip" onclick="editRv(\'far\','+o.i+')">اختر المراجعة</button>':'')+'<button class="b ok'+(r.f?" on":"")+'" onclick="setR('+o.i+',\'f\',true)">تمت</button></span></div>'+rvBox("far",o.i)+'<hr style="border:0;border-top:1px solid var(--line)"><div class="row sp"><div class="mut">الاستماع التثبيتي</div><button class="b ok'+(r.l?" on":"")+'" onclick="setR('+o.i+',\'l\',true)">تم</button></div></div>'+
+    '<div class="card"><div class="mut">ملاحظة لهذا اليوم</div><textarea oninput="note('+o.i+',this.value)" placeholder="مثلاً: آية صعبة تحتاج تكرار">'+(r.t||"").replace(/</g,"&lt;")+'</textarea></div>'+
+    '<div class="card"><div class="row sp"><b>إنجاز الختمة</b><span>'+pc+'%</span></div><div class="bar"><i style="width:'+pc+'%"></i></div><div class="mut" style="margin-top:6px">إنجاز اليوم: '+Math.round(dayPct(r)*100)+'% • '+streak(ti)+'</div></div>'+
     '<div class="row"><button class="b" onclick="sel=Math.min(Math.max(0,'+ti+'),DAYS.length-1);render()">اذهب إلى اليوم</button></div>';
   }else if(tab=="plan"){
-    const nm=Math.ceil(DAYS.length/30);mon=Math.min(mon,nm);
-    const rows=DAYS.slice((mon-1)*30,mon*30).map(o=>{const r=PR[o.i]||{};const c=r.n=="تم"?"ok":r.n=="نصف"?"mid":r.n=="استدراك"?"bad":"";
-      return '<tr class="t'+(o.i==ti?" cur":"")+'" onclick="open('+o.i+')"><td>'+DN[o.w]+'<div class="mut">'+o.d.getDate()+"/"+(o.d.getMonth()+1)+'</div></td><td>'+(o.t=="new"?txt(o.u):o.t=="fri"?'<span class="tag">ربط وتسميع + الكهف</span>':'<span class="tag">يوم مرن</span>')+'</td><td><span class="dot '+c+'"></span> <span class="dot '+(r.r?"ok":"")+'"></span> <span class="dot '+(r.f?"ok":"")+'"></span></td></tr>'}).join("");
-    m.innerHTML='<div class="chips">'+Array.from({length:nm},(_,i)=>'<button class="chip'+(i+1==mon?" on":"")+'" onclick="mon='+(i+1)+';render()">شهر '+(i+1)+'</button>').join("")+'</div><div class="card tw"><table><tr><th>اليوم</th><th>المقطع الجديد</th><th>جديد/قريب/بعيد</th></tr>'+rows+'</table></div>';
+    const T=tlChips(),ch=T.ch,oc=T.oc;
+    if(!monSet){mon=Math.floor((oc+Math.max(ti,0))/30)+1;monSet=1}
+    if(mon<0)mon=Math.floor((oc+(-mon-1)*30)/30)+1;mon=Math.min(Math.max(1,mon),ch.length);
+    const cc=ch[mon-1];
+    const rows=cc.it.map((e,ix)=>{const o=e.o,r=(e.x?e.x.PR:PR)[o.i]||{},c=r.n=="تم"?"ok":r.n=="نصف"?"mid":r.n=="استدراك"?"bad":"";
+      const mk0=(!e.x&&H.length&&cc.base+ix==oc)?'<tr><td colspan="3" class="mut" style="text-align:center">— بداية الخطة الحالية —</td></tr>':"";
+      return mk0+'<tr class="t'+(!e.x&&o.i==ti?" cur":"")+'"'+(e.x?' style="opacity:.8" onclick="AV='+e.k+';amon=1;tab=\'map\';render()"':' onclick="open('+o.i+')"')+'><td>'+(e.x?'<span class="tag">خ'+(e.k+1)+'</span> ':'')+DN[o.w]+'<div class="mut">'+o.d.getDate()+"/"+(o.d.getMonth()+1)+'</div></td><td>'+(o.t=="new"?txt(o.u)+(r.n?' <span class="mut">('+r.n+')</span>':''):o.t=="fri"?'<span class="tag">ربط وتسميع</span>':'<span class="tag">يوم مرن</span>')+(r.t?' 📝':'')+'</td><td><span class="dot '+c+'"></span> <span class="dot '+(r.r?"ok":"")+'"></span> <span class="dot '+(r.f?"ok":"")+'"></span></td></tr>'}).join("");
+    m.innerHTML='<div class="chips">'+ch.map((c,i)=>'<button class="chip'+(i+1==mon?" on":"")+'" onclick="mon='+(i+1)+';render()">'+c.lab+'</button>').join("")+'</div><div class="card tw"><table><tr><th>اليوم</th><th>المقطع</th><th>جديد/قريب/بعيد</th></tr>'+rows+'</table></div>'+(H.length?'<div class="mut">الصفوف الباهتة (خ1، خ2…) من خططك السابقة وإنجازك فيها، واضغط عليها لفتح تفاصيل الخطة.</div>':"");
   }else if(tab=="map"){
+    if(AV!==null&&H[AV]){m.innerHTML=archView();return}
     const nm=Math.ceil(DAYS.length/30);let h="";
-    for(let q=1;q<=nm;q++){const ds0=DAYS.slice((q-1)*30,q*30).filter(o=>o.t=="new");const dn=ds0.filter(o=>(PR[o.i]||{}).n=="تم").length;const p=ds0.length?Math.round(dn/ds0.length*100):0;
-      h+='<div class="card" onclick="mon='+q+';tab=\'plan\';render()" style="cursor:pointer"><div class="row sp"><b>شهر '+q+'</b><span class="mut">'+dn+' / '+ds0.length+' يوم</span></div><div class="mut">'+(ds0.length?fr([ds0[0].u[0][0],ds0[0].u[0][0]])+" ← "+fr([ds0[ds0.length-1].u.slice(-1)[0][1],ds0[ds0.length-1].u.slice(-1)[0][1]]):"")+'</div><div class="bar"><i style="width:'+p+'%"></i></div></div>'}
-    m.innerHTML='<div class="card"><div class="row sp"><b>المدة الكلية</b><span>'+(DAYS.length/30).toFixed(1)+' شهر</span></div><div class="mut">من '+ds(DAYS[0].d)+' إلى '+ds(end.d)+'</div></div>'+h;
-  }else{
-    m.innerHTML='<div class="card"><label>جهة البداية</label><select id="a"><option value="nas">من الناس</option><option value="baq">من البقرة</option></select>'+
-    '<label>تاريخ بداية الخطة</label><input type="date" id="b"><label>آخر سورة محفوظة سابقاً</label><select id="c"><option value="">لا يوجد محفوظ سابق</option>'+N.slice(1).map(x=>'<option>'+x+'</option>').join("")+'</select>'+
-    '<label>مقدار الحفظ اليومي</label><select id="d"><option value="page">صفحة كاملة</option><option value="half">نصف صفحة</option><option value="ayat">عدد آيات معين</option></select>'+
-    '<div id="e"><label>عدد الآيات يومياً</label><input type="number" id="f" min="1" max="100"></div>'+
-    '<p class="mut">أيام الحفظ: الأحد إلى الخميس. الجمعة للربط والتسميع وسورة الكهف، والسبت يوم مرن.</p>'+
-    '<div class="row"><button class="b pri" onclick="applyS()">تطبيق الخطة</button><button class="b bad" onclick="if(confirm(\'مسح كل التقدم المسجل؟\')){PR={};save();render()}">مسح التقدم</button></div></div>';
-    a.value=S.dir;b.value=S.start;c.value=S.prev;d.value=S.mode;f.value=S.n;e.style.display=S.mode=="ayat"?"":"none";d.onchange=()=>e.style.display=d.value=="ayat"?"":"none";
-  }
+    for(let q=1;q<=nm;q++){const d0=DAYS.slice((q-1)*30,q*30).filter(o=>o.t=="new");const dn=d0.filter(o=>(PR[o.i]||{}).n=="تم").length;const p=d0.length?Math.round(dn/d0.length*100):0;
+      h+='<div class="card" onclick="mon=-'+q+';go(\'plan\')" style="cursor:pointer"><div class="row sp"><b>شهر '+q+'</b><span class="mut">'+dn+' / '+d0.length+' يوم</span></div><div class="mut">'+(d0.length?fr([d0[0].u[0][0],d0[0].u[0][0]])+" ← "+fr([d0[d0.length-1].u.slice(-1)[0][1],d0[d0.length-1].u.slice(-1)[0][1]]):"")+'</div><div class="bar"><i style="width:'+p+'%"></i></div></div>'}
+    m.innerHTML='<div class="card"><div class="row sp"><b>المحفوظ الآن</b><span>'+pc+'% • '+mc+' آية</span></div><div class="bar"><i style="width:'+pc+'%"></i></div><div class="mut" style="margin:8px 0">الأخضر الغامق: محفوظ سابقاً • الأزرق: أنجزته في الخطة • البرتقالي: جزئي</div><div class="wc">'+
+      N.map((n,i)=>{let b=0,d=0;for(let g=cum[i]+1;g<=cum[i+1];g++){b+=BM[g];d+=(!BM[g]&&DA[g])?1:0}const st=b==C[i]?"on":b+d==C[i]?"nw":b+d?"mid":"";return '<span class="chip s '+st+'">'+(i+1)+" "+n+'</span>'}).join("")+'</div></div>'+
+      plansCard()+'<div class="card"><div class="row sp"><b>المدة الكلية</b><span>'+(DAYS.length/30).toFixed(1)+' شهر</span></div><div class="mut">من '+ds(DAYS[0].d)+' إلى '+ds(end.d)+'</div></div>'+h;
+  }else{if(!D2)initD();renderSet()}
 }
-function applyS(){S.dir=a.value;S.start=b.value||todayStr();S.prev=c.value;S.mode=d.value;S.n=Math.max(1,+f.value||10);save();sel=null;tab="today";render()}
-document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{tab=b.dataset.t;render();scrollTo(0,0)});
+function streak(ti){let c=0;for(let i=Math.min(ti,DAYS.length-1);i>=0;i--){const o=DAYS[i];if(o.t!="new")continue;const q=(PR[o.i]||{}).n;if(q=="تم"||q=="نصف")c++;else if(i==ti)continue;else break}return "🔥 "+c+" يوم متتالي"}
+function rvEd(){const c=E.c,g=c.g,m=cm(c);
+  const o=(v,a)=>a.map(x=>'<option value="'+x[0]+'"'+(x[0]==v?" selected":"")+'>'+x[1]+'</option>').join("");
+  const so=v=>N.map((n,i)=>'<option value="'+i+'"'+(i==v?" selected":"")+'>'+(i+1)+" "+n+'</option>').join("");
+  const nm=(f,v,mx)=>'<input type="number" min="1" max="'+mx+'" value="'+v+'" style="flex:1" onchange="E.c.g.'+f+'=+this.value">';
+  let h='<select onchange="E.c.m=this.value;if(this.value==\'cnt\'&&E.c.u==\'auto\')E.c.u=\'page\';render()">'+o(m,[["auto","تلقائي"],["cnt","عدد معين كل يوم"],["rng","نطاق محدد (أسماء سور / أرقام صفحات / آيات)"]])+'</select>';
+  if(m=="cnt")h+='<div class="row" style="margin-top:6px"><select style="flex:2" onchange="E.c.u=this.value">'+o(c.u,[["sura","عدد سور"],["page","عدد صفحات"],["ayat","عدد آيات"]])+'</select><input type="number" min="1" style="flex:1" value="'+c.n+'" onchange="E.c.n=Math.max(1,+this.value||1)"></div>';
+  if(m=="rng"){h+='<select style="margin-top:6px" onchange="E.c.g.t=this.value;render()">'+o(g.t,[["sura","بأسماء السور"],["page","بأرقام الصفحات"],["ayat","بالآيات: من آية إلى آية"]])+'</select>';
+    if(g.t=="sura")h+='<div class="row" style="margin-top:6px"><span class="mut">من</span><select style="flex:1" onchange="E.c.g.a=+this.value">'+so(g.a)+'</select><span class="mut">إلى</span><select style="flex:1" onchange="E.c.g.b=+this.value">'+so(g.b)+'</select></div>';
+    else if(g.t=="page")h+='<div class="row" style="margin-top:6px"><span class="mut">من صفحة</span>'+nm("pa",g.pa,604)+'<span class="mut">إلى صفحة</span>'+nm("pb",g.pb,604)+'</div>';
+    else h+='<div class="row" style="margin-top:6px"><span class="mut">من</span><select style="flex:2" onchange="E.c.g.sa=+this.value">'+so(g.sa)+'</select><span class="mut">آية</span>'+nm("aa",g.aa,286)+'</div><div class="row" style="margin-top:6px"><span class="mut">إلى</span><select style="flex:2" onchange="E.c.g.sb=+this.value">'+so(g.sb)+'</select><span class="mut">آية</span>'+nm("ab",g.ab,286)+'</div>';
+    h+='<div class="mut">سيظهر هذا النطاق كمقطع للمراجعة في كل يوم حفظ.</div>'}
+  return h}
+function renderSet(){
+  const hp=Object.keys(PR).length>0,opt=(v,a)=>a.map(x=>'<option value="'+x[0]+'"'+(x[0]==v?" selected":"")+'>'+x[1]+'</option>').join("");
+  const sopt=N.map((n,i)=>'<option value="'+i+'">'+(i+1)+" "+n+'</option>').join("");
+  $("m").innerHTML=(hp?'<div class="card" style="border-color:var(--pri)"><b>لديك تقدم مسجّل</b><div class="mut">عند تطبيق خطة جديدة يُضاف إنجازك (تم / نصف) إلى المحفوظ ويبقى ظاهراً في قائمة الخطة، وتبدأ الخطة الجديدة من اليوم نفسه (يمكنك تغيير التاريخ).</div></div>':"")+
+  '<div class="card"><label>جهة البداية</label><select onchange="D2.dir=this.value;pv()">'+opt(D2.dir,[["nas","من الناس"],["baq","من البقرة"]])+'</select>'+
+  '<label>تاريخ بداية الخطة</label><input type="date" id="gDi" value="'+D2.start+'" onchange="D2.start=this.value||D2.auto;dtNote();pv()"><div id="gDt"></div>'+
+  '<label>مقدار الحفظ اليومي</label><select onchange="D2.mode=this.value;shn();pv()">'+opt(D2.mode,[["page","صفحة كاملة"],["half","نصف صفحة"],["pages","عدد صفحات معين"],["ayat","عدد آيات معين"]])+'</select>'+
+  '<div id="gN"><label id="gNl"></label><input type="number" id="gNi" min="1" max="200" onchange="setN(this.value)"></div>'+
+  '<label>نوع كل يوم من الأسبوع</label><div class="wc">'+DN.map((n,i)=>'<div style="flex:1 1 44%"><span class="mut">'+n+'</span><select onchange="D2.wd['+i+']=this.value;pv()">'+opt(D2.wd[i],[["m","حفظ"],["r","ربط وتسميع"],["f","مرن"]])+'</select></div>').join("")+'</div>'+
+  '<div class="card" id="gPv" style="margin:12px 0 0;background:var(--pri2)"></div></div>'+
+  '<div class="card"><label>آخر سورة محفوظة سابقاً</label><select onchange="D2.prevSel=this.value;pv()">'+(D2.keep?'<option value="keep"'+(D2.prevSel=="keep"?" selected":"")+'>كما هو الآن (يشمل إنجازك)</option>':"")+'<option value=""'+(D2.prevSel==""?" selected":"")+'>لا يوجد محفوظ سابق</option>'+N.slice(1).map(n=>'<option'+(D2.prevSel==n?" selected":"")+'>'+n+'</option>').join("")+'</select><div class="mut">من الناس: تُعدّ هذه السورة وما بعدها حتى الناس محفوظة. من البقرة: تُعدّ محفوظة كل السور من البقرة إليها. الفاتحة محفوظة دائماً.</div></div>'+
+  '<div class="card"><button class="b pri" onclick="applyD()">'+(hp?"تغيير الخطة من حيث وقفت":"تطبيق الخطة")+'</button></div>'+
+  '<div class="card"><b>نسخة احتياطية ونقل بين الأجهزة</b><div class="mut">انسخ النص من جهاز والصقه في جهاز آخر.</div><div class="row" style="margin:8px 0"><button class="b" onclick="expo()">عرض ونسخ</button></div><textarea id="gBk" style="display:none" readonly></textarea><label>استيراد: الصق النسخة هنا</label><textarea id="gBi"></textarea><div class="row" style="margin-top:6px"><button class="b" onclick="impo()">استيراد</button><button class="b bad" onclick="ask(\'سيُمسح كل التقدم والسجل في هذا الجهاز. متابعة؟\',()=>{PR={};H=[];save();sel=null;render()})">مسح التقدم</button></div></div>';
+  shn();dtNote();pv()}
+function shn(){const m=D2.mode,g=$("gN");if(!g)return;g.style.display=(m=="ayat"||m=="pages")?"":"none";$("gNl").textContent=m=="ayat"?"عدد الآيات يومياً":"عدد الصفحات يومياً";$("gNi").value=m=="ayat"?D2.n:D2.pg}
+function setN(v){v=Math.max(1,+v||1);if(D2.mode=="ayat")D2.n=v;else D2.pg=v;pv()}
+function pv(){const e=$("gPv");if(!e||!D2)return;if(!D2.wd.includes("m")){e.textContent="اختر يوماً واحداً على الأقل للحفظ";return}
+  const pl=mk(Object.assign({},D2,{mem:toR(memOf(D2))}));const d=pl.DAYS;
+  e.innerHTML=pl.U.length?'<b>معاينة الخطة</b><div>عدد أيام الحفظ: '+pl.U.length+' • المدة: '+(d.length/30).toFixed(1)+' شهر</div><div>الختم المتوقع: '+ds(d[d.length-1].d)+'</div><div class="mut">أول مقطع: '+txt(pl.U[0])+'</div>':'كل القرآن محفوظ عندك، لا يوجد ما يُحفظ.'}
+function expo(){const t=$("gBk");t.value=JSON.stringify({v:2,S,PR,H});t.style.display="block";t.select();try{navigator.clipboard.writeText(t.value);toast("تم النسخ")}catch(e){toast("حدّد النص وانسخه")}}
+function impo(){try{const o=JSON.parse($("gBi").value);if(!o.S)throw 0;ask("سيُستبدل ما في هذا الجهاز بالنسخة الملصقة. متابعة؟",()=>{S=normS(o.S);PR=o.PR||{};H=o.H||[];D2=null;sel=null;save();go("today")})}catch(e){toast("النسخة غير صالحة")}}
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>go(b.dataset.t));
 render();
 </script>
 </body>
